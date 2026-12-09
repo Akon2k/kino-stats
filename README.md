@@ -147,8 +147,8 @@ refresca los datos cada noche.
    conteos exactos); el workflow **no** las corre — valida la descarga con las reglas de
    `fetch_data.py`. Al actualizar el snapshot conviene revisarlas.
 
-4. **Cabeceras**: `_headers` fija `nosniff`, `Referrer-Policy`, `X-Frame-Options` y un caché
-   de 10 minutos para `data/draws.js`.
+4. **Cabeceras**: `_headers` fija `nosniff`, `Referrer-Policy` y `X-Frame-Options`.
+   Pages cachea los assets y los invalida en cada deploy.
 
 ## Juego responsable
 
