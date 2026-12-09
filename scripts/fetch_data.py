@@ -99,6 +99,20 @@ def compact(draws):
     return out
 
 
+def data_line(data):
+    return "window.KINO_DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";"
+
+
+def old_data_line():
+    """Linea de datos del archivo actual, para detectar un no-op real."""
+    if not OUT_FILE.exists():
+        return None
+    for line in OUT_FILE.read_text(encoding="utf-8").splitlines():
+        if line.startswith("window.KINO_DATA = "):
+            return line
+    return None
+
+
 def previous_last_draw():
     """Ultimo sorteo ya guardado, para detectar retrocesos de la API."""
     if not OUT_FILE.exists():
@@ -168,6 +182,11 @@ def main() -> int:
     data = compact(draws)
     first, last = draws[0], draws[-1]
 
+    new_line = data_line(data)
+    if old_data_line() == new_line:
+        print("Sin sorteos nuevos: el archivo ya esta al dia (no se reescribe).")
+        return 0
+
     meta = {
         "source": API_BASE,
         "fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -183,7 +202,7 @@ def main() -> int:
         f.write("// Generado automaticamente por scripts/fetch_data.py\n")
         f.write("// Fuente: https://api.kinohistorico.cl (datos no oficiales de consulta)\n")
         f.write("window.KINO_META = " + json.dumps(meta, ensure_ascii=False) + ";\n")
-        f.write("window.KINO_DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
+        f.write(new_line + "\n")
 
     size_mb = OUT_FILE.stat().st_size / (1024 * 1024)
     print(f"OK: {len(data)} sorteos guardados en {OUT_FILE} ({size_mb:.2f} MB)")

@@ -239,11 +239,11 @@
 
       $("#kpi-hot").innerHTML = "";
       $("#kpi-hot").appendChild(document.createTextNode(String(hot.number)));
-      $("#kpi-hot").appendChild(el("span", "sub", " · " + hot.count + " veces"));
+      $("#kpi-hot").appendChild(el("span", "sub", hot.count + " veces"));
 
       $("#kpi-cold").innerHTML = "";
       $("#kpi-cold").appendChild(document.createTextNode(cold.gapDraws === null ? "—" : String(cold.number)));
-      $("#kpi-cold").appendChild(el("span", "sub", cold.gapDraws === null ? " nunca" : " · " + cold.gapDraws + " sorteos"));
+      $("#kpi-cold").appendChild(el("span", "sub", cold.gapDraws === null ? "nunca" : cold.gapDraws + " sorteos"));
     } else {
       $("#kpi-period").textContent = "—";
       $("#kpi-last").textContent = "—";
