@@ -4,6 +4,8 @@ Sitio web **local** con estadísticas históricas del **Kino chileno** (Lotería
 para analizar próximos sorteos: frecuencias, heatmaps, tendencias, buscador de historial,
 combinación sugerida y **probabilidades de premio**.
 
+**En línea:** https://kamus.site · **Repo:** https://github.com/Akon2k/kino-stats
+
 - **Sin servidor**: funciona con doble clic en `index.html` (protocolo `file://`).
 - **Sin internet para usarlo**: los datos y la fuente viven en el proyecto; solo necesitas
   conexión para *actualizar* datos.
