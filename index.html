@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kino Stats — Análisis histórico del Kino de Chile</title>
+<meta name="description" content="Kino Stats: estadísticas históricas del Kino chileno — frecuencias, heatmaps, tendencias, buscador, combinación sugerida y probabilidades de premio. Uso local, sin servidor.">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23E8352B'/><text x='50' y='74' font-size='60' text-anchor='middle' fill='%23F5F1E8' font-family='Arial Narrow, sans-serif' font-weight='bold'>K</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<div class="app">
+
+  <!-- ======================== SIDEBAR ======================== -->
+  <aside class="sidebar" role="navigation" aria-label="Secciones">
+    <div class="brand">
+      <strong class="side-title">Secciones</strong>
+      <span class="brand-sub">Kino Stats · archivo local</span>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-btn is-active" data-view="resumen" aria-current="page">Resumen</button>
+      <button class="nav-btn" data-view="frecuencias">Frecuencias</button>
+      <button class="nav-btn" data-view="heatmaps">Heatmaps</button>
+      <button class="nav-btn" data-view="tendencias">Tendencias</button>
+      <button class="nav-btn" data-view="buscador">Buscador</button>
+      <button class="nav-btn" data-view="sugerencia">Combinación sugerida</button>
+      <button class="nav-btn" data-view="mi-combinacion">Cartón</button>
+      <button class="nav-btn" data-view="probabilidades">Probabilidades</button>
+    </nav>
+
+    <div class="side-meta" id="side-meta">
+      <div class="side-meta-row"><span>Cargando datos…</span></div>
+    </div>
+  </aside>
+
+  <!-- ======================== CONTENIDO ======================== -->
+  <div class="content">
+
+    <header class="masthead" aria-label="Cabecera de la edición">
+      <p class="nameplate">KINO <em>STATS</em></p>
+      <div class="dateline">
+        <span id="mast-last">—</span>
+        <span id="mast-next">Próximo sorteo: —</span>
+        <span>Edición de resultados · Chile · Herramienta no oficial · +18</span>
+      </div>
+      <div class="rule-double" aria-hidden="true"></div>
+    </header>
+
+    <header class="topbar">
+      <h1 id="view-title">Resumen</h1>
+
+      <div class="filters" role="group" aria-label="Filtros globales">
+        <label class="field">
+          <span>Juego</span>
+          <select id="f-game" aria-label="Seleccionar juego"></select>
+        </label>
+
+        <label class="field">
+          <span>Rango</span>
+          <select id="f-range" aria-label="Seleccionar rango de fechas">
+            <option value="all">Todo el historial</option>
+            <option value="1000">Últimos 1000 sorteos</option>
+            <option value="500">Últimos 500 sorteos</option>
+            <option value="100">Últimos 100 sorteos</option>
+            <option value="1y">Último año</option>
+            <option value="2y">Últimos 2 años</option>
+            <option value="custom">Personalizado…</option>
+          </select>
+        </label>
+
+        <label class="field field-date" id="f-from-wrap" hidden>
+          <span>Desde</span>
+          <input type="date" id="f-from" aria-label="Fecha desde">
+        </label>
+        <label class="field field-date" id="f-to-wrap" hidden>
+          <span>Hasta</span>
+          <input type="date" id="f-to" aria-label="Fecha hasta">
+        </label>
+      </div>
+    </header>
+
+    <!-- KPI strip -->
+    <div class="kpis" id="kpis" aria-live="polite">
+      <div class="kpi"><span class="kpi-label">Sorteos en rango</span><span class="kpi-value" id="kpi-draws">—</span></div>
+      <div class="kpi"><span class="kpi-label">Período</span><span class="kpi-value" id="kpi-period">—</span></div>
+      <div class="kpi"><span class="kpi-label">Último sorteo</span><span class="kpi-value" id="kpi-last">—</span></div>
+      <div class="kpi"><span class="kpi-label">Más frecuente</span><span class="kpi-value" id="kpi-hot">—</span></div>
+      <div class="kpi"><span class="kpi-label">Más atrasado</span><span class="kpi-value" id="kpi-cold">—</span></div>
+    </div>
+
+    <main id="main" tabindex="-1">
+
+      <!-- ===================== RESUMEN ===================== -->
+      <section class="view is-active" id="view-resumen" aria-label="Resumen">
+        <div class="grid grid-2">
+          <article class="card">
+            <header class="card-head">
+              <h2>Frecuencia de los 25 números</h2>
+              <p class="card-sub" id="res-freq-sub">—</p>
+            </header>
+            <div class="chart-wrap" id="res-freq-chart"></div>
+          </article>
+
+          <article class="card">
+            <header class="card-head">
+              <h2>Últimos sorteos</h2>
+              <p class="card-sub">Los más recientes dentro del rango seleccionado</p>
+            </header>
+            <div class="table-wrap">
+              <table class="table" id="res-recent">
+                <thead>
+                  <tr><th scope="col">Sorteo</th><th scope="col">Fecha</th><th scope="col">Números</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <header class="card-head">
+              <h2>Paridad (impares por sorteo)</h2>
+              <p class="card-sub" id="res-parity-sub">—</p>
+            </header>
+            <div class="chart-wrap" id="res-parity-chart"></div>
+          </article>
+
+          <article class="card">
+            <header class="card-head">
+              <h2>Números más atrasados</h2>
+              <p class="card-sub">Sorteos desde la última aparición</p>
+            </header>
+            <div class="table-wrap">
+              <table class="table table-lag" id="res-laggards">
+                <thead>
+                  <tr><th scope="col">Nº</th><th scope="col">Atraso</th><th scope="col">Última vez</th><th scope="col" class="col-bar">Apariciones</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <!-- Tira de combinación: la jugada del pliego, hecha casillas -->
+        <div class="sug-strip" aria-label="Combinación sugerida">
+          <div class="sug-strip-head">
+            <h2>Combinación sugerida</h2>
+            <p>14 números · tendencia estadística, no predicción</p>
+          </div>
+          <div class="chips" id="res-sug"></div>
+          <button type="button" class="btn btn-ghost" id="res-sug-link">Ver por qué</button>
+        </div>
+      </section>
+
+      <!-- ===================== FRECUENCIAS ===================== -->
+      <section class="view" id="view-frecuencias" aria-label="Frecuencias" hidden>
+        <article class="card">
+          <header class="card-head">
+            <h2>Apariciones por número</h2>
+            <p class="card-sub" id="freq-sub">—</p>
+          </header>
+          <div class="chart-wrap" id="freq-chart"></div>
+        </article>
+
+        <article class="card">
+          <header class="card-head">
+            <h2>Tabla de frecuencias</h2>
+            <p class="card-sub">Ordena por cualquier columna · «Esperado» = sorteos × 14 ÷ 25</p>
+          </header>
+          <div class="table-wrap">
+            <table class="table" id="freq-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="sortable" data-sort="number">Nº</th>
+                  <th scope="col" class="sortable" data-sort="count">Apariciones</th>
+                  <th scope="col" class="sortable" data-sort="pct">% sorteos</th>
+                  <th scope="col" class="sortable" data-sort="expected">Esperado</th>
+                  <th scope="col" class="sortable" data-sort="deviation">Desviación</th>
+                  <th scope="col" class="sortable" data-sort="gapDraws">Atraso</th>
+                  <th scope="col">Último sorteo</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- ===================== HEATMAPS ===================== -->
+      <section class="view" id="view-heatmaps" aria-label="Heatmaps" hidden>
+        <article class="card">
+          <header class="card-head">
+            <h2>Número × mes del sorteo</h2>
+            <p class="card-sub">¿Hay meses en que un número sale más? Celdas = apariciones.</p>
+          </header>
+          <div class="chart-wrap chart-scroll" id="heat-month"></div>
+        </article>
+
+        <article class="card">
+          <header class="card-head">
+            <h2>Número × día de la semana</h2>
+            <p class="card-sub">Distribución según el día en que se realizó el sorteo.</p>
+          </header>
+          <div class="chart-wrap chart-scroll" id="heat-dow"></div>
+        </article>
+      </section>
+
+      <!-- ===================== TENDENCIAS ===================== -->
+      <section class="view" id="view-tendencias" aria-label="Tendencias" hidden>
+        <article class="card">
+          <header class="card-head">
+            <h2>Frecuencia móvil (ventanas de <span id="trend-window">100</span> sorteos)</h2>
+            <p class="card-sub">1.00 = exactamente lo esperado. Elige hasta 4 números:</p>
+          </header>
+          <div class="chips" id="trend-picker" role="group" aria-label="Elegir números para la línea de tiempo"></div>
+          <div class="chart-wrap" id="trend-line"></div>
+        </article>
+
+        <article class="card">
+          <header class="card-head">
+            <h2>Cambios recientes vs. histórico</h2>
+            <p class="card-sub" id="trend-delta-sub">—</p>
+          </header>
+          <div class="chart-wrap" id="trend-delta"></div>
+        </article>
+      </section>
+
+      <!-- ===================== BUSCADOR ===================== -->
+      <section class="view" id="view-buscador" aria-label="Buscador" hidden>
+        <article class="card">
+          <header class="card-head">
+            <h2>Buscar sorteos</h2>
+            <p class="card-sub">Por número de sorteo, por fecha, o por números contenidos</p>
+          </header>
+
+          <form class="search-form" id="search-form">
+            <div class="search-modes" role="radiogroup" aria-label="Modo de búsqueda">
+              <label class="radio"><input type="radio" name="mode" value="draw" checked> Nº de sorteo</label>
+              <label class="radio"><input type="radio" name="mode" value="date"> Fecha</label>
+              <label class="radio"><input type="radio" name="mode" value="numbers"> Números contenidos</label>
+            </div>
+
+            <div class="search-inputs">
+              <label class="field" id="q-draw-wrap">
+                <span>Número de sorteo</span>
+                <input type="number" id="q-draw" min="1" placeholder="ej. 3315" inputmode="numeric">
+              </label>
+
+              <label class="field" id="q-date-wrap" hidden>
+                <span>Fecha del sorteo</span>
+                <input type="date" id="q-date">
+              </label>
+
+              <div class="field" id="q-numbers-wrap" hidden>
+                <span>Números (1–25) — clic para elegir</span>
+                <div class="num-picker" id="num-picker" role="group" aria-label="Elegir números"></div>
+                <div class="inline-controls">
+                  <label class="radio"><input type="radio" name="match" value="all" checked> Que contenga <strong>todos</strong></label>
+                  <label class="radio"><input type="radio" name="match" value="any"> Que contenga <strong>al menos uno</strong></label>
+                  <button type="button" class="btn btn-ghost" id="q-clear">Limpiar</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Buscar</button>
+              <span class="hint" id="search-count" aria-live="polite"></span>
+            </div>
+          </form>
+        </article>
+
+        <article class="card">
+          <header class="card-head">
+            <h2>Resultados</h2>
+            <p class="card-sub" id="search-sub">Ingresa un criterio de búsqueda.</p>
+          </header>
+          <div class="table-wrap">
+            <table class="table" id="search-results">
+              <thead>
+                <tr><th scope="col">Sorteo</th><th scope="col">Fecha</th><th scope="col">Números</th><th scope="col">Coincidencias</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- ===================== SUGERENCIA ===================== -->
+      <section class="view" id="view-sugerencia" aria-label="Combinación sugerida" hidden>
+        <article class="card card-hero">
+          <header class="card-head">
+            <h2>Combinación sugerida para el próximo sorteo</h2>
+            <p class="card-sub" id="sug-sub">—</p>
+          </header>
+
+          <div class="balls" id="sug-balls" aria-live="polite"></div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="sug-regen">Generar otra combinación</button>
+            <span class="hint" id="sug-meta"></span>
+          </div>
+
+          <div class="disclaimer" role="note">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg>
+            <div>
+              <strong>Juego responsable:</strong> los sorteos son aleatorios y <em>las probabilidades reales no cambian</em>.
+              Esta combinación es una <em>tendencia estadística</em> del histórico (frecuencia reciente, histórica y atraso),
+              no una predicción. Ningún método aumenta tus posibilidades de ganar. Juega solo lo que puedas permitirte.
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <header class="card-head">
+            <h2>Por qué estos números</h2>
+            <p class="card-sub">Detalle estadístico de cada número elegido</p>
+          </header>
+          <div class="table-wrap">
+            <table class="table" id="sug-detail">
+              <thead>
+                <tr>
+                  <th scope="col">Nº</th>
+                  <th scope="col">Puntaje</th>
+                  <th scope="col">% sorteos (histórico)</th>
+                  <th scope="col">% últimos 100</th>
+                  <th scope="col">Atraso</th>
+                  <th scope="col">Señal</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- ===================== CARTÓN ===================== -->
+      <section class="view" id="view-mi-combinacion" aria-label="Cartón" hidden>
+        <article class="card">
+          <header class="card-head">
+            <h2>Tu cartón</h2>
+            <p class="card-sub">Simulación · marca 14 de 25 números</p>
+          </header>
+
+          <div class="carton">
+            <div class="carton-head">
+              <span>Kino · Simulación de cartón</span>
+              <span>Sorteo <b id="carton-target">—</b></span>
+              <span>14 números</span>
+            </div>
+            <div class="carton-grid" id="mine-picker" role="group" aria-label="Cartón de 25 números"></div>
+            <div class="carton-foot">
+              <span id="mine-count" aria-live="polite">0 de 14 marcados</span>
+              <span class="carton-note">Cartón simulado con fines de análisis; no es un boleto válido.</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="mine-analyze">Analizar historial</button>
+            <button type="button" class="btn btn-ghost" id="mine-use-sug">Usar la sugerida</button>
+            <button type="button" class="btn btn-ghost" id="mine-clear">Limpiar</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <header class="card-head">
+            <h2>Comprobar contra un resultado</h2>
+            <p class="card-sub">Después del sorteo, elige el resultado y mira cómo te habría ido</p>
+          </header>
+          <div class="search-inputs">
+            <label class="field">
+              <span>Sorteo</span>
+              <select id="carton-draw" aria-label="Elegir sorteo para comprobar"></select>
+            </label>
+            <button type="button" class="btn btn-primary" id="carton-check">Comprobar</button>
+          </div>
+
+          <div id="carton-result" hidden>
+            <div class="carton-result-head">
+              <span id="carton-result-draw">—</span>
+              <span class="carton-hits" id="carton-hits">—</span>
+            </div>
+            <p class="carton-cat" id="carton-result-cat">—</p>
+            <div class="carton-winner" id="carton-winner" aria-label="Números del sorteo"></div>
+          </div>
+        </article>
+
+        <div id="mine-results" hidden>
+          <div class="kpis kpis-4">
+            <div class="kpi"><span class="kpi-label">Mejor coincidencia</span><span class="kpi-value" id="mine-best">—</span></div>
+            <div class="kpi"><span class="kpi-label">Sorteos con 10+ aciertos</span><span class="kpi-value" id="mine-ge10">—</span></div>
+            <div class="kpi"><span class="kpi-label">Apariciones de tus números</span><span class="kpi-value" id="mine-total">—</span></div>
+            <div class="kpi"><span class="kpi-label">Coincidencia exacta (14)</span><span class="kpi-value" id="mine-exact">—</span></div>
+          </div>
+
+          <article class="card">
+            <header class="card-head">
+              <h2>Tus números</h2>
+              <p class="card-sub">Desempeño histórico de cada número elegido</p>
+            </header>
+            <div class="table-wrap">
+              <table class="table" id="mine-numbers">
+                <thead>
+                  <tr><th scope="col">Nº</th><th scope="col">Apariciones</th><th scope="col">% sorteos</th><th scope="col">Desviación</th><th scope="col">Atraso</th><th scope="col">Última vez</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <header class="card-head">
+              <h2>Aciertos contra sorteos pasados</h2>
+              <p class="card-sub" id="mine-dist-sub">—</p>
+            </header>
+            <div class="table-wrap">
+              <table class="table" id="mine-dist">
+                <thead><tr><th scope="col">Aciertos</th><th scope="col">Sorteos</th><th scope="col">Esperado</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <header class="card-head">
+              <h2>Mejores coincidencias</h2>
+              <p class="card-sub">Los sorteos que más se acercaron a tu jugada</p>
+            </header>
+            <div class="table-wrap">
+              <table class="table" id="mine-best-table">
+                <thead><tr><th scope="col">Sorteo</th><th scope="col">Fecha</th><th scope="col">Aciertos</th><th scope="col">Números acertados</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================== PROBABILIDADES ===================== -->
+      <section class="view" id="view-probabilidades" aria-label="Probabilidades" hidden>
+        <article class="card">
+          <header class="card-head">
+            <h2>Probabilidad exacta por categoría</h2>
+            <p class="card-sub">Kino · eliges 14 números de 25 · se extraen 14</p>
+          </header>
+
+          <div class="kpis prob-kpis">
+            <div class="kpi">
+              <span class="kpi-label">Algún premio (10 o más)</span>
+              <span class="kpi-value" id="prob-total">—</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Eso equivale a</span>
+              <span class="kpi-value" id="prob-total-in">—</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Pozo mayor (14 aciertos)</span>
+              <span class="kpi-value" id="prob-jackpot">—</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Combinaciones posibles</span>
+              <span class="kpi-value" id="prob-comb">—</span>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table" id="prob-table">
+              <thead>
+                <tr>
+                  <th scope="col">Categoría</th>
+                  <th scope="col">Combinaciones favorables</th>
+                  <th scope="col">Probabilidad</th>
+                  <th scope="col">Equivale a</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <header class="card-head">
+            <h2>Cómo se calcula</h2>
+            <p class="card-sub">Distribución hipergeométrica</p>
+          </header>
+          <p>De los 25 números se extraen 14 sin reemplazo. Si eliges 14, existen 4.457.400 combinaciones
+            posibles y todas pesan exactamente lo mismo:</p>
+          <div class="formula">P(k aciertos) = C(14, k) · C(11, 14 − k) ÷ C(25, 14)</div>
+          <p class="prob-note">Cada sorteo es independiente y todas las combinaciones son igual de probables:
+            <strong>el historial no cambia estas cifras</strong>, y por eso no existe una «combinación con más
+            chances». Las frecuencias del sitio describen el pasado, no el próximo sorteo. Los montos por categoría
+            dependen del pozo y de cuántos ganadores haya; aquí solo se calculan probabilidades, no premios en pesos.</p>
+        </article>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <p>
+        <strong>Datos:</strong> archivo local <code>data/draws.js</code> generado desde
+        <span id="foot-source">la API pública kinohistorico.cl</span> ·
+        <span id="foot-meta">—</span>
+      </p>
+      <p class="muted">
+        Herramienta de consulta y análisis estadístico sin fines comerciales. Los resultados publicados por fuentes
+        de terceros no son oficiales; los resultados oficiales los entrega Lotería de Concepción.
+        Actualiza los datos con <code>update.bat</code>. +18 · Juega responsablemente.
+      </p>
+    </footer>
+  </div>
+</div>
+
+<!-- Tooltip único para todos los gráficos -->
+<div id="tooltip" role="tooltip" hidden></div>
+
+<script src="data/draws.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

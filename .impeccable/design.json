@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T12:00:00-03:00",
+  "title": "Design System: Kino Stats",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Newsprint Paper",
+        "canonical": "#F5F1E8",
+        "tonalRamp": ["#24201A", "#3A342A", "#544C40", "#726A5A", "#948B7A", "#B8AF9E", "#D9D2C2", "#F6F2E9"]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Inside Pages",
+        "canonical": "#EFE9DC",
+        "tonalRamp": ["#211E18", "#37332A", "#514B3F", "#6E6757", "#8E8774", "#B2AA96", "#D3CCBB", "#EFE9DC"]
+      },
+      "paper-raised": {
+        "role": "neutral",
+        "displayName": "Raised Paper",
+        "canonical": "#FFFDF8",
+        "tonalRamp": ["#26231D", "#3D382F", "#575045", "#746C5C", "#958D7A", "#B9B1A0", "#DDD6C8", "#FFFDF8"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Press Ink",
+        "canonical": "#111111",
+        "tonalRamp": ["#111111", "#2A2A2A", "#474747", "#6B6B6B", "#949494", "#BDBDBD", "#E0E0E0", "#F7F7F7"]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#38352E",
+        "tonalRamp": ["#1A1814", "#2A2722", "#38352E", "#514D43", "#6E695C", "#8F8A7C", "#B4AEA0", "#DCD8CE"]
+      },
+      "ink-mute": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "#5B564C",
+        "tonalRamp": ["#1E1C18", "#302D27", "#443F37", "#5B564C", "#787263", "#969080", "#BAB4A5", "#E2DED4"]
+      },
+      "red-spot": {
+        "role": "primary",
+        "displayName": "Spot Red",
+        "canonical": "#E8352B",
+        "tonalRamp": ["#2B0605", "#4F0C09", "#7A1712", "#A5231B", "#C92D23", "#E8352B", "#F07F76", "#F9CEC9"]
+      },
+      "red-deep": {
+        "role": "primary",
+        "displayName": "Deep Spot Red",
+        "canonical": "#B3261E",
+        "tonalRamp": ["#260504", "#450B08", "#6B1511", "#93201A", "#B3261E", "#CC504A", "#E39B96", "#F6D6D3"]
+      },
+      "amber-spot": {
+        "role": "secondary",
+        "displayName": "Stamp Amber",
+        "canonical": "#F2B33D",
+        "tonalRamp": ["#3A2603", "#5C3E06", "#8A5A09", "#B37D1C", "#D69A2B", "#F2B33D", "#F8D585", "#FDF0CE"]
+      },
+      "amber-deep": {
+        "role": "secondary",
+        "displayName": "Aged Amber",
+        "canonical": "#8A5A09",
+        "tonalRamp": ["#2A1A02", "#452B04", "#644007", "#8A5A09", "#AC7520", "#C99444", "#E4C289", "#F6E6C6"]
+      },
+      "graphite-faint": {
+        "role": "neutral",
+        "displayName": "Graphite Faint",
+        "canonical": "#8C8677",
+        "tonalRamp": ["#1E1C18", "#37342D", "#524E44", "#6F6A5D", "#8C8677", "#ABA595", "#CBC6B8", "#EDEAE2"]
+      }
+    },
+    "typographyMeta": {
+      "nameplate": { "displayName": "Nameplate", "purpose": "One per edition: the centered masthead, second word in spot red." },
+      "kpi-numeral": { "displayName": "KPI Numeral", "purpose": "Banner headline figures in the KPI strip; tabular, never wrapped." },
+      "display": { "displayName": "Display", "purpose": "View H1 and section headlines; Anton uppercase." },
+      "title": { "displayName": "Title", "purpose": "Card and block headings one step below the H1." },
+      "nav": { "displayName": "Nav", "purpose": "Sidebar section items and short numeric labels (chips, balls)." },
+      "body": { "displayName": "Body", "purpose": "Reading prose, tables and captions in Segoe UI." },
+      "label": { "displayName": "Label", "purpose": "Uppercase tracked labels: fields, table headers, dateline, KPI labels, stamps." },
+      "mono": { "displayName": "Mono", "purpose": "Draw-number columns, formulas and printed heatmap values." }
+    },
+    "shadows": [
+      { "name": "tooltip-lift", "value": "0 3px 12px rgba(17, 17, 17, 0.3)", "purpose": "The only elevation shadow in the edition: the global chart tooltip." },
+      { "name": "focus-halo", "value": "0 0 0 2px rgba(232, 53, 43, 0.25)", "purpose": "State ring paired with the red border on focused inputs; not an elevation." }
+    ],
+    "motion": [
+      { "name": "state-transition", "value": "160ms ease", "purpose": "Default for nav, buttons, chips, fields and table hover." },
+      { "name": "ball-pop", "value": "260ms ease", "purpose": "Scale-and-fade entrance for suggested-combination balls." },
+      { "name": "ball-stagger", "value": "40ms", "purpose": "Per-ball delay when the combination renders." },
+      { "name": "reduced-motion", "value": "0.01ms", "purpose": "All transitions and animations collapse under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "lg", "value": "1080px" },
+      { "name": "md", "value": "900px" },
+      { "name": "sm", "value": "560px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Nameplate",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Centered masthead with dateline and the double rule that opens the edition.",
+      "html": "<div class=\"ds-masthead\"><p class=\"ds-nameplate\">KINO <em>STATS</em></p><div class=\"ds-dateline\"><span><b>Nº #3315</b> · 06/12/2026</span><span>Edición de resultados · Chile · Herramienta no oficial</span></div><div class=\"ds-double-rule\"></div></div>",
+      "css": ".ds-masthead { background: var(--paper, #F5F1E8); color: var(--ink, #111111); text-align: center; padding: 18px 12px 0; font-family: \"Segoe UI\", system-ui, sans-serif; } .ds-nameplate { margin: 0; font-family: \"Anton\", \"Arial Narrow\", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(2.8rem, 6vw, 4.2rem); line-height: 0.9; letter-spacing: -0.012em; } .ds-nameplate em { font-style: normal; color: var(--red, #E8352B); } .ds-dateline { display: flex; justify-content: center; gap: 1.6rem; flex-wrap: wrap; margin-top: 10px; font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute, #5B564C); font-weight: 600; } .ds-dateline b { color: var(--ink, #111111); font-weight: 800; } .ds-double-rule { border-top: 3px solid var(--ink, #111111); border-bottom: 1px solid var(--ink, #111111); height: 6px; margin-top: 8px; }"
+    },
+    {
+      "name": "Section Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Sidebar section list on inside-page paper, active item inverted to a block of ink.",
+      "html": "<nav class=\"ds-nav\"><button class=\"ds-nav-btn is-active\" aria-current=\"page\">Resumen</button><button class=\"ds-nav-btn\">Frecuencias</button><button class=\"ds-nav-btn\">Heatmaps</button><button class=\"ds-nav-btn\">Tendencias</button><button class=\"ds-nav-btn\">Combinación sugerida</button></nav>",
+      "css": ".ds-nav { width: 236px; max-width: 100%; background: var(--paper-2, #EFE9DC); border-right: 3px solid var(--ink, #111111); padding: 14px 13px; display: flex; flex-direction: column; font-family: \"Segoe UI\", system-ui, sans-serif; } .ds-nav-btn { display: flex; align-items: baseline; width: 100%; padding: 0.52rem 0.45rem; border: 0; border-bottom: 1px solid var(--rule, rgba(17, 17, 17, 0.22)); background: transparent; color: var(--ink-soft, #38352E); font-family: \"Anton\", \"Arial Narrow\", Impact, sans-serif; font-size: 1.04rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; text-align: left; cursor: pointer; transition: background 160ms ease, color 160ms ease; } .ds-nav-btn:last-child { border-bottom: 0; } .ds-nav-btn:hover { background: var(--paper-3, #FFFDF8); color: var(--ink, #111111); } .ds-nav-btn.is-active { background: var(--ink, #111111); color: var(--paper, #F5F1E8); } .ds-nav-btn:focus-visible { outline: 2px solid var(--red, #E8352B); outline-offset: 2px; }"
+    },
+    {
+      "name": "KPI Strip",
+      "kind": "custom",
+      "refersTo": "kpi-cell",
+      "description": "Five banner headlines between rules; the hot and cold cells carry rotated stamps.",
+      "html": "<div class=\"ds-kpi-strip\"><div class=\"ds-kpi\"><span class=\"ds-kpi-label\">Sorteos en rango</span><span class=\"ds-kpi-value\">2517</span></div><div class=\"ds-kpi\"><span class=\"ds-kpi-label\">Período</span><span class=\"ds-kpi-value ds-kpi-value--long\">08/01/2006 – 06/12/2026</span></div><div class=\"ds-kpi\"><span class=\"ds-kpi-label\">Último sorteo</span><span class=\"ds-kpi-value\">#3315</span></div><div class=\"ds-kpi ds-kpi--hot\"><span class=\"ds-kpi-label\">Más frecuente</span><span class=\"ds-kpi-value\">10</span><span class=\"ds-kpi-sub\">· 1481 veces</span></div><div class=\"ds-kpi ds-kpi--cold\"><span class=\"ds-kpi-label\">Más atrasado</span><span class=\"ds-kpi-value\">15</span><span class=\"ds-kpi-sub\">· 4 sorteos</span></div></div>",
+      "css": ".ds-kpi-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--ink, #111111); border-bottom: 3px solid var(--ink, #111111); background: var(--paper, #F5F1E8); font-family: \"Segoe UI\", system-ui, sans-serif; } .ds-kpi { position: relative; display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 0.45rem 0.8rem; border-left: 1px solid var(--rule, rgba(17, 17, 17, 0.22)); } .ds-kpi:first-child { border-left: 0; } .ds-kpi-label { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ink-mute, #5B564C); font-weight: 700; } .ds-kpi-value { font-family: \"Anton\", \"Arial Narrow\", Impact, sans-serif; font-weight: 400; font-size: 3.5rem; line-height: 0.95; letter-spacing: -0.012em; color: var(--ink, #111111); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-kpi-value--long { font-size: 1.6rem; line-height: 1.05; letter-spacing: 0; white-space: normal; } .ds-kpi-sub { font-size: 0.66rem; font-weight: 600; color: var(--ink-mute, #5B564C); letter-spacing: 0.02em; } .ds-kpi-label::after { position: absolute; top: 0.35rem; right: 0.45rem; padding: 0.05rem 0.35rem; border: 3px solid currentColor; background: var(--paper, #F5F1E8); font-family: \"Anton\", \"Arial Narrow\", Impact, sans-serif; font-weight: 400; font-size: 0.78rem; line-height: 1.15; letter-spacing: 0.1em; text-transform: uppercase; } .ds-kpi--hot .ds-kpi-label::after { content: \"Caliente\"; color: var(--red-dark, #B3261E); transform: rotate(-9deg); } .ds-kpi--cold .ds-kpi-label::after { content: \"Atraso\"; color: var(--amber-dark, #8A5A09); transform: rotate(7deg); }"
+    },
+    {
+      "name": "News Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "A section of the edition: 3px top rule, ruled header, no box, no shadow.",
+      "html": "<article class=\"ds-card\"><header class=\"ds-card-head\"><h2>Frecuencia de los 25 números</h2><p class=\"ds-card-sub\">2517 sorteos · esperado por número: 1409.5 apariciones</p></header><div class=\"ds-card-body\">Cada barra es una aparición del número en el rango seleccionado. La línea roja marca el esperado: la trama diagonal señala lo que lo supera.</div></article>",
+      "css": ".ds-card { background: transparent; color: var(--ink, #111111); border-top: 3px solid var(--ink, #111111); padding: 0.35rem 0 0.5rem; font-family: \"Segoe UI\", system-ui, sans-serif; } .ds-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; border-bottom: 1px solid var(--ink, #111111); padding-bottom: 0.15rem; margin-bottom: 0.45rem; } .ds-card-head h2 { margin: 0; font-family: \"Anton\", \"Arial Narrow\", Impact, sans-serif; font-weight: 400; font-size: 1.42rem; line-height: 1; text-transform: uppercase; letter-spacing: -0.01em; } .ds-card-sub { margin: 0; font-size: 0.7rem; color: var(--ink-mute, #5B564C); text-align: right; } .ds-card-body { font-size: 0.92rem; line-height: 1.45; color: var(--ink, #111111); }"
+    },
+    {
+      "name": "Number Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Casillas de boleta: 34px squares, 2px radius, ink outline, red-deep when played.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\">1</button><button class=\"ds-chip\">3</button><button class=\"ds-chip is-on\">6</button><button class=\"ds-chip\">8</button><button class=\"ds-chip\">9</button><button class=\"ds-chip\">10</button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 5px; font-family: \"Segoe UI\", system-ui, sans-serif; } .ds-chip { width: 34px; height: 34px; border-radius: 2px; border: 1.5px solid var(--ink, #111111); background: var(--paper-3, #FFFDF8); color: var(--ink, #111111); font-family: \"Anton\", \"Arial Narrow\", Impact, sans-serif; font-size: 1rem; font-weight: 400; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease; } .ds-chip:hover { border-color: var(--red, #E8352B); color: var(--red-dark, #B3261E); transform: translateY(-1px); } .ds-chip.is-on { background: var(--red-dark, #B3261E); border-color: var(--red-dark, #B3261E); color: #FFFFFF; } .ds-chip.is-on:hover { background: var(--red, #E8352B); border-color: var(--red, #E8352B); } .ds-chip:focus-visible { outline: 2px solid var(--red, #E8352B); outline-offset: 2px; }"
+    },
+    {
+      "name": "Suggested Combination Balls",
+      "kind": "custom",
+      "refersTo": "ball",
+      "description": "The printed play: 52px round balls, ink outline, red-deep alternating with amber every third.",
+      "html": "<div class=\"ds-balls\"><span class=\"ds-ball\">1</span><span class=\"ds-ball\">3</span><span class=\"ds-ball\">6</span><span class=\"ds-ball\">8</span><span class=\"ds-ball\">9</span><span class=\"ds-ball\">10</span><span class=\"ds-ball\">13</span><span class=\"ds-ball\">14</span></div>",
+      "css": ".ds-balls { display: flex; flex-wrap: wrap; gap: 0.55rem; font-family: \"Segoe UI\", system-ui, sans-serif; } .ds-ball { width: 52px; height: 52px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: \"Anton\", \"Arial Narrow\", Impact, sans-serif; font-size: 1.35rem; font-weight: 400; color: #FFFFFF; background: var(--red-dark, #B3261E); border: 1.5px solid var(--ink, #111111); animation: ds-pop 260ms ease both; } .ds-ball:nth-child(3n+2) { background: var(--amber, #F2B33D); color: var(--ink, #111111); } @keyframes ds-pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } } @media (prefers-reduced-motion: reduce) { .ds-ball { animation-duration: 0.01ms; } }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink block action; hover flips it to deep spot red.",
+      "html": "<button class=\"ds-btn ds-btn--primary\">Generar otra combinación</button>",
+      "css": ".ds-btn { font-family: \"Segoe UI\", system-ui, sans-serif; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.5rem 1rem; min-height: 40px; border-radius: 0; border: 1.5px solid var(--ink, #111111); cursor: pointer; transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--red, #E8352B); outline-offset: 2px; } .ds-btn--primary { background: var(--ink, #111111); color: var(--paper, #F5F1E8); } .ds-btn--primary:hover { background: var(--red-dark, #B3261E); border-color: var(--red-dark, #B3261E); color: #FFFFFF; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Outlined secondary action that inverts to an ink block on hover.",
+      "html": "<button class=\"ds-btn ds-btn--ghost\">Ver por qué</button>",
+      "css": ".ds-btn { font-family: \"Segoe UI\", system-ui, sans-serif; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.5rem 1rem; min-height: 40px; border-radius: 0; border: 1.5px solid var(--ink, #111111); cursor: pointer; transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--red, #E8352B); outline-offset: 2px; } .ds-btn--ghost { background: transparent; color: var(--ink-soft, #38352E); border-color: var(--ink, #111111); } .ds-btn--ghost:hover { background: var(--ink, #111111); color: var(--paper, #F5F1E8); }"
+    },
+    {
+      "name": "Select Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Uppercase tracked label above a squared, ink-outlined select on raised paper.",
+      "html": "<label class=\"ds-field\"><span>Rango</span><select class=\"ds-select\"><option>Todo el historial</option><option>Últimos 1000 sorteos</option><option>Últimos 500 sorteos</option><option>Último año</option></select></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 0.15rem; font-family: \"Segoe UI\", system-ui, sans-serif; } .ds-field > span { font-size: 0.58rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; color: var(--ink-mute, #5B564C); } .ds-select { font: inherit; font-size: 0.86rem; font-weight: 600; color: var(--ink, #111111); background-color: var(--paper-3, #FFFDF8); border: 1.5px solid var(--ink, #111111); border-radius: 0; padding: 0.35rem 1.9rem 0.35rem 0.5rem; min-height: 36px; appearance: none; -webkit-appearance: none; background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23111111' stroke-width='1.6' fill='none'/%3E%3C/svg%3E\"); background-repeat: no-repeat; background-position: right 0.6rem center; transition: border-color 160ms ease, box-shadow 160ms ease; } .ds-select:hover { border-color: var(--red-dark, #B3261E); } .ds-select:focus-visible { outline: none; border-color: var(--red, #E8352B); box-shadow: 0 0 0 2px rgba(232, 53, 43, 0.25); }"
+    },
+    {
+      "name": "Quiniela Table",
+      "kind": "custom",
+      "refersTo": "table-header",
+      "description": "Dense printed results table: 2px top rule, sticky uppercase headers, tabular Anton numerals.",
+      "html": "<div class=\"ds-table-wrap\"><table class=\"ds-table\"><thead><tr><th scope=\"col\">Nº</th><th scope=\"col\">Apariciones</th><th scope=\"col\">% sorteos</th><th scope=\"col\">Atraso</th></tr></thead><tbody><tr><td class=\"num\">10</td><td class=\"num\">1481</td><td class=\"num\">58,8%</td><td class=\"num\">1</td></tr><tr><td class=\"num\">15</td><td class=\"num\">1401</td><td class=\"num\">55,6%</td><td class=\"num\">4</td></tr><tr><td class=\"num\">5</td><td class=\"num\">1373</td><td class=\"num\">54,5%</td><td class=\"num\">3</td></tr><tr><td class=\"num\">24</td><td class=\"num\">1050</td><td class=\"num ds-dev-up\">41,7%</td><td class=\"num\">3</td></tr></tbody></table></div>",
+      "css": ".ds-table-wrap { overflow-x: auto; background: var(--paper, #F5F1E8); font-family: \"Segoe UI\", system-ui, sans-serif; } .ds-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; color: var(--ink, #111111); border-top: 2px solid var(--ink, #111111); } .ds-table th, .ds-table td { padding: 0.3rem 0.55rem; text-align: left; border-bottom: 1px solid var(--rule, rgba(17, 17, 17, 0.22)); } .ds-table thead th { font-family: \"Segoe UI\", system-ui, sans-serif; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink, #111111); font-weight: 800; border-bottom: 2px solid var(--ink, #111111); background: var(--paper, #F5F1E8); white-space: nowrap; } .ds-table tbody tr { transition: background 160ms ease; } .ds-table tbody tr:hover { background: rgba(242, 179, 61, 0.16); } .ds-table td.num { font-family: \"Anton\", \"Arial Narrow\", Impact, sans-serif; font-weight: 400; font-size: 1.02rem; font-variant-numeric: tabular-nums; } .ds-table .ds-dev-up { color: var(--red-dark, #B3261E); background: rgba(232, 53, 43, 0.1); font-weight: 800; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Edición de Resultados",
+    "overview": "Kino Stats no es un dashboard: es la edición impresa de resultados del Kino chileno, una sola copia sobre papel de diario, compuesta con tinta y un rojo spot. La página se lee como una primera plana: nameplate centrado arriba, franja de KPIs como titulares de portada, gráficos dibujados como infografía de prensa y tablas que son la quiniela impresa. La jerarquía es tipográfica y reglada, no cromática: la cifra que importa es la más grande de la página.\n\nEl mundo rechaza el dashboard de tarjetas azul-grisáceas con sombras suaves que la categoría envía por defecto. Aquí no hay cajas flotantes: hay reglas de 3px que abren cada sección, dobles reglas que separan cabecera y colofón, hairlines que ordenan filas y bloques invertidos de tinta para el estado activo. La profundidad se declara con tinta sobre papel, nunca con blur. El rojo aparece como acento escaso —el número líder, la línea de esperado, el hover, el sello—, no como decoración.\n\nEl artefacto es deliberadamente offline (file://): Anton se autoaloja en assets/fonts/, los gráficos son SVG escritos a mano y los iconos se reducen a un triángulo de advertencia inline. La densidad es una decisión de producto: 2517 sorteos, cinco KPIs y dos tablas caben en el primer viewport sin scroll. El movimiento existe solo como confirmación (160 ms en estados, 260 ms en la entrada de las bochas) y se anula con prefers-reduced-motion.",
+    "keyCharacteristics": [
+      "Papel, tinta, un rojo spot y un ámbar spot; cero grises azulados.",
+      "Titulares y numerales en Anton 400 autoalojada, mayúsculas, tracking negativo en tamaños display.",
+      "Reglas de 3px, dobles reglas 3px + 1px, hairlines de 1px; ninguna sombra de elevación salvo el tooltip.",
+      "Esquinas rectas (0–2px); el único círculo es la bocha impresa de la combinación sugerida.",
+      "Sellos de goma rotados («Caliente», «Atraso») y tramas diagonales como codificación de datos.",
+      "Tablas densas tipo quiniela con numerales tabulares y cifras impresas dentro de cada celda del heatmap."
+    ],
+    "rules": [
+      { "name": "The One Spot Rule", "body": "El rojo es tinta de acento, no superficie: ≤10% de cualquier pantalla. Su rareza es lo que hace que la cifra líder se lea primero.", "section": "colors" },
+      { "name": "The Ink-and-Paper Rule", "body": "Toda superficie sale de la familia papel (#F5F1E8, #EFE9DC, #FFFDF8) o de un bloque de tinta invertido. No hay tarjetas blancas, paneles grises ni gradientes.", "section": "colors" },
+      { "name": "The Numeral Is the Headline Rule", "body": "Toda cifra que el visitante debe leer primero se compone en Anton al tamaño display o KPI, con font-variant-numeric: tabular-nums; nunca en cuerpo ni en mono.", "section": "typography" },
+      { "name": "The Two-Voice Rule", "body": "Anton para titulares y numerales; Segoe UI para leer; mono solo para columnas de cifras y fórmulas. No se mezclan: un párrafo jamás se compone en Anton.", "section": "typography" },
+      { "name": "The No-Shadow Rule", "body": "Nada se eleva. Si un bloque necesita separarse, se resuelve con un filete de 3px, un escalón de papel o un bloque invertido de tinta.", "section": "elevation" },
+      { "name": "The Stamped-State Rule", "body": "Los estados de dato se estampan: sello rotado (-9° «Caliente» en rojo profundo, +7° «Atraso» en ámbar oscuro) sobre la etiqueta del KPI, con borde de 3px currentColor y fondo papel. No se usan badges redondeados.", "section": "elevation" },
+      { "name": "The Straight-Cut Rule", "body": "0px por defecto, 2px como máximo. Cualquier radio mayor, o una píldora, rompe el pliego.", "section": "shapes" },
+      { "name": "The Hatch-Not-Only-Color Rule", "body": "Toda codificación que use color lleva además trama diagonal o la cifra impresa. El color nunca es la única señal.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do componer titulares, KPIs y numerales de tabla en Anton 400, mayúsculas, con tracking negativo (-0.012em) en tamaños display.",
+      "Do abrir cada bloque con una regla de 3px de tinta y cerrar cabecera y colofón con la doble regla 3px + 1px separadas 6px.",
+      "Do dibujar la combinación sugerida como bochas redondas de 52px (42px bajo 560px), borde de tinta de 1.5px, alternando rojo profundo y ámbar cada tercera.",
+      "Do reservar el rojo spot para ≤10% de la pantalla: cifra líder, línea de esperado, foco y hover.",
+      "Do estampar los estados de dato con sellos rotados de 3px de borde y tipografía Anton, no con badges.",
+      "Do imprimir el valor dentro de cada celda del heatmap y tramar el cuartil alto; repetir la trama en las barras sobre el esperado.",
+      "Do usar cifras tabulares en KPIs y tablas para que las columnas no bailen.",
+      "Do mantener etiquetas en mayúsculas con tracking 0.14–0.18em y prosa en español con caja de oración.",
+      "Do sostener la densidad: cinco KPIs, dos gráficos y dos tablas en el primer viewport de escritorio."
+    ],
+    "donts": [
+      "Don't usar sombras suaves, tarjetas flotantes, gradientes ni chrome de dashboard azul-grisáceo; la edición es plana.",
+      "Don't anteponer kickers, eyebrows o números de sección a los titulares: el titular se sostiene solo.",
+      "Don't encerrar contenido con barras o bordes laterales de color; el filete es horizontal y de tinta.",
+      "Don't superar 2px de radio ni convertir las casillas o botones en píldoras; la bocha es la única forma circular y no se aplana.",
+      "Don't usar Anton para párrafos ni mono para prosa: Anton es titular y numeral; la mono es columna de cifras.",
+      "Don't introducir un tercer acento cromático; el ámbar oscuro solo aparece sobre papel y en señales de atraso.",
+      "Don't codificar un valor solo con color: sin trama o cifra impresa, el dato no es legible en impresión ni para daltonismo.",
+      "Don't cambiar las fuentes por alternativas de sistema en la build: Anton se autoaloja porque el artefacto debe funcionar sin internet.",
+      "Don't redondear o agrandar el nameplate con caja alta y tracking positivo; su fuerza está en el bloque condensado y apretado."
+    ]
+  }
+}

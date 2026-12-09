@@ -1,0 +1,14 @@
+# Entorno
+__pycache__/
+*.pyc
+Thumbs.db
+.DS_Store
+
+# Páginas de prueba generadas por tests/make_test_pages.js
+_test.html
+_gallery.html
+
+# Material de trabajo del skill de diseño (no se publica)
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/questions/*.log
