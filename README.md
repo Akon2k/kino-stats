@@ -4,7 +4,7 @@ Sitio web **local** con estadísticas históricas del **Kino chileno** (Lotería
 para analizar próximos sorteos: frecuencias, heatmaps, tendencias, buscador de historial,
 combinación sugerida y **probabilidades de premio**.
 
-**En línea:** https://kamus.site · **Repo:** https://github.com/Akon2k/kino-stats
+**En línea:** https://kino.kamus.site · **Repo:** https://github.com/Akon2k/kino-stats
 
 - **Sin servidor**: funciona con doble clic en `index.html` (protocolo `file://`).
 - **Sin internet para usarlo**: los datos y la fuente viven en el proyecto; solo necesitas
@@ -39,7 +39,8 @@ combinación sugerida y **probabilidades de premio**.
 
 Doble clic en **`update.bat`** (requiere [Python 3](https://www.python.org/downloads/)).
 Actualiza tu copia local y, si el proyecto es un clon con git, además hace commit y push:
-Cloudflare Pages publica el cambio en ~1 minuto en https://kamus.site.
+Cloudflare publica el cambio en ~1 minuto en https://kino.kamus.site
+(`kamus.site` redirige 301 al subdominio).
 
 ## Estructura
 
@@ -119,7 +120,7 @@ solo lectura hacia la API. Al cargar, el sitio pide esa ruta e incorpora los sor
 falten; si no hay red o el archivo está abierto con `file://`, sigue funcionando con
 `data/draws.js`. Así el sitio queda al día aunque el planificador de GitHub se demore.
 
-## Publicar en Cloudflare Pages (con actualización automática)
+## Publicar en Cloudflare (Worker + assets)
 
 El sitio es 100 % estático y se puede publicar tal cual; un workflow de GitHub Actions
 refresca los datos cada noche.
