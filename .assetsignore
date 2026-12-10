@@ -1,0 +1,15 @@
+# No publicar como assets: repo, herramientas y documentación
+.git
+.github
+.gitignore
+.impeccable
+tests
+scripts
+functions
+_worker.js
+wrangler.toml
+.assetsignore
+README.md
+PRODUCT.md
+DESIGN.md
+update.bat
