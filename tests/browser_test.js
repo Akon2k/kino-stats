@@ -25,13 +25,13 @@
     setTimeout(function () {
 
       step("datos cargados", function () {
-        assert(window.KINO_DATA && window.KINO_DATA.length === 2517, "KINO_DATA=" + (window.KINO_DATA || []).length);
+        assert(window.KINO_DATA && window.KINO_DATA.length >= 2000, "KINO_DATA=" + (window.KINO_DATA || []).length);
       });
 
       step("vista resumen: KPIs", function () {
         nav("resumen");
-        assert($("kpi-draws").textContent === "2517", "kpi-draws=" + $("kpi-draws").textContent);
-        assert($("kpi-last").textContent.indexOf("#3315") === 0, "kpi-last=" + $("kpi-last").textContent);
+        assert($("kpi-draws").textContent === String(window.KINO_DATA.length), "kpi-draws=" + $("kpi-draws").textContent);
+        assert($("kpi-last").textContent.indexOf("#" + window.KINO_META.last_draw) === 0, "kpi-last=" + $("kpi-last").textContent);
         assert($("kpi-hot").textContent.trim().length > 0, "kpi-hot vacío");
         assert($("kpi-cold").textContent.trim().length > 0, "kpi-cold vacío");
         assert(/Próximo: (mié|vie|dom)/i.test($("mast-next").textContent), "mast-next=" + $("mast-next").textContent);
@@ -99,21 +99,23 @@
 
       step("buscador: por número de sorteo", function () {
         nav("buscador");
-        $("q-draw").value = "3315";
+        var lastN = window.KINO_DATA[window.KINO_DATA.length - 1].n;
+        $("q-draw").value = String(lastN);
         fire($("search-form"), "submit");
         var rows = document.querySelectorAll("#search-results tbody tr");
         assert(rows.length === 1, "rows=" + rows.length);
-        assert(rows[0].children[0].textContent === "#3315", "sorteo=" + rows[0].children[0].textContent);
+        assert(rows[0].children[0].textContent === "#" + lastN, "sorteo=" + rows[0].children[0].textContent);
       });
 
       step("buscador: por fecha", function () {
+        var prev = window.KINO_DATA[window.KINO_DATA.length - 2];
         var r = document.querySelector('input[name="mode"][value="date"]');
         r.checked = true;
         fire(r, "change");
-        $("q-date").value = "2026-12-04";
+        $("q-date").value = prev.d;
         fire($("search-form"), "submit");
         var rows = document.querySelectorAll("#search-results tbody tr");
-        assert(rows.length === 1 && rows[0].children[0].textContent === "#3314", "rows=" + rows.length);
+        assert(rows.length === 1 && rows[0].children[0].textContent === "#" + prev.n, "rows=" + rows.length);
       });
 
       step("buscador: números contenidos (todos)", function () {
@@ -159,7 +161,7 @@
         assert($("prob-comb").textContent === "4.457.400", "comb=" + $("prob-comb").textContent);
       });
 
-      step("cartón: marcar 14, analizar y comprobar contra #3315", function () {
+      step("cartón: marcar 14, analizar y comprobar contra el último sorteo", function () {
         nav("mi-combinacion");
         for (var i = 1; i <= 14; i++) {
           document.querySelector('#mine-picker .carton-cell[data-n="' + i + '"]').click();
@@ -172,10 +174,11 @@
         assert(document.querySelectorAll("#mine-best-table tbody tr").length === 6, "filas mejores");
         assert(/de 14/.test($("mine-best").textContent), "mejor=" + $("mine-best").textContent);
 
-        $("carton-draw").value = "3315";
+        var lastN = String(window.KINO_DATA[window.KINO_DATA.length - 1].n);
+        $("carton-draw").value = lastN;
         $("carton-check").click();
         assert(document.querySelector("#carton-result").hidden === false, "resultado oculto");
-        assert(/#3315/.test($("carton-result-draw").textContent), "draw=" + $("carton-result-draw").textContent);
+        assert($("carton-result-draw").textContent.indexOf("#" + lastN) === 0, "draw=" + $("carton-result-draw").textContent);
         assert(/\d+ de 14/.test($("carton-hits").textContent), "hits=" + $("carton-hits").textContent);
         assert(document.querySelectorAll("#carton-winner .wchip").length === 14, "wchips=" + document.querySelectorAll("#carton-winner .wchip").length);
         var hits = parseInt($("carton-hits").textContent, 10);
@@ -208,24 +211,26 @@
         assert(n > 100 && n < 200, "año sorteos=" + n);
       });
 
-      step("filtro juego: ReKino (2453 sorteos)", function () {
+      step("filtro juego: ReKino", function () {
         var s = $("f-range");
         s.value = "all";
         fire(s, "change");
         var g = $("f-game");
         g.value = "REKINO";
         fire(g, "change");
-        assert($("kpi-draws").textContent === "2453", "kpi=" + $("kpi-draws").textContent);
+        var rek = window.KINO_DATA.filter(function (d) { return d.g.REKINO; }).length;
+        assert($("kpi-draws").textContent === String(rek), "kpi=" + $("kpi-draws").textContent + " vs " + rek);
         assert(document.querySelectorAll("#side-meta .side-meta-row").length >= 4, "side meta");
         g.value = "KINO";
         fire(g, "change");
       });
 
-      step("filtro juego: Súper Combo (423)", function () {
+      step("filtro juego: Súper Combo", function () {
         var g = $("f-game");
         g.value = "SUPER_COMBO";
         fire(g, "change");
-        assert($("kpi-draws").textContent === "423", "kpi=" + $("kpi-draws").textContent);
+        var sc = window.KINO_DATA.filter(function (d) { return d.g.SUPER_COMBO; }).length;
+        assert($("kpi-draws").textContent === String(sc), "kpi=" + $("kpi-draws").textContent + " vs " + sc);
         g.value = "KINO";
         fire(g, "change");
       });

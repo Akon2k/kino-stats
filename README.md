@@ -38,13 +38,8 @@ combinación sugerida y **probabilidades de premio**.
 ## Actualizar datos
 
 Doble clic en **`update.bat`** (requiere [Python 3](https://www.python.org/downloads/)).
-Vuelve a abrir `index.html` y listo.
-
-Manualmente:
-
-```
-python scripts\fetch_data.py
-```
+Actualiza tu copia local y, si el proyecto es un clon con git, además hace commit y push:
+Cloudflare Pages publica el cambio en ~1 minuto en https://kamus.site.
 
 ## Estructura
 
@@ -133,19 +128,17 @@ refresca los datos cada noche.
    *Connect to Git* → elige el repo → **Framework preset: None**, **Build command: (vacío)**,
    **Build output directory: `/`** → *Save and Deploy*. Cada push redeploya solo.
 
-3. **Actualización nocturna**: `.github/workflows/update-data.yml` corre a las
-   **06:00 UTC** (≈03:00 en Chile, después del sorteo de las 22:00), ejecuta
-   `scripts/fetch_data.py`, valida el resultado y —si hay sorteos nuevos— hace commit;
+3. **Actualización automática**: `.github/workflows/update-data.yml` corre **cada 2 horas**
+   (UTC): cubre los sorteos de las 22:00 de Chile y tolera los retrasos del planificador de
+   GitHub. Ejecuta `scripts/fetch_data.py`, valida y —si hay sorteos nuevos— hace commit;
    Pages redeploya. También se puede lanzar a mano: *Actions → Actualizar datos del Kino →
-   Run workflow*.
+   Run workflow*. En Windows, `update.bat` hace lo mismo y además publica (commit + push).
 
    `fetch_data.py` rechaza datos truncados o corruptos (menos de 2000 sorteos, números
    inválidos, duplicados o retroceso de la API), así que una caída del proveedor nunca
    publica basura: el job falla y el sitio conserva la última versión buena.
 
-   Nota: las pruebas de `tests/run_tests.js` están fijadas al snapshot actual (2517 sorteos,
-   conteos exactos); el workflow **no** las corre — valida la descarga con las reglas de
-   `fetch_data.py`. Al actualizar el snapshot conviene revisarlas.
+   Las pruebas leen `KINO_META`, así que siguen pasando con cada actualización de datos.
 
 4. **Cabeceras**: `_headers` fija `nosniff`, `Referrer-Policy` y `X-Frame-Options`.
    Pages cachea los assets y los invalida en cada deploy.

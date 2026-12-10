@@ -2,9 +2,10 @@ name: Actualizar datos del Kino
 
 on:
   schedule:
-    # 06:00 UTC = 03:00 en Chile (verano, UTC-3) / 02:00 (invierno, UTC-4).
-    # Siempre después del sorteo de las 22:00.
-    - cron: "0 6 * * *"
+    # Cada 2 horas (UTC). Cubre los sorteos de mié/vie/dom 22:00 Chile y
+    # tolera los retrasos del planificador de GitHub. Si no hay sorteos
+    # nuevos, el job termina sin commit.
+    - cron: "0 */2 * * *"
   workflow_dispatch:
 
 permissions:
