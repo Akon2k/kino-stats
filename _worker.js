@@ -7,6 +7,12 @@
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const host = url.hostname.toLowerCase();
+
+    // El sitio vive solo en kino.kamus.site: la raíz redirige.
+    if (host === "kamus.site" || host === "www.kamus.site") {
+      return Response.redirect("https://kino.kamus.site" + url.pathname + url.search, 301);
+    }
 
     if (url.pathname === "/api/latest") {
       return proxyLatest(url);
