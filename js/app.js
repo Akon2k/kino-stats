@@ -1021,10 +1021,57 @@
     renderAll();
   }
 
+  /* ============================================================ */
+  /* Refresco al abrir: incorpora sorteos nuevos vía /api/latest   */
+  /* ============================================================ */
+
+  var MAX_SYNC_PAGES = 5;
+
+  function fetchPage(page, lastN, added) {
+    return fetch("api/latest" + (page > 1 ? "?page=" + page : ""), { headers: { Accept: "application/json" } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (payload) {
+        if (!payload || !Array.isArray(payload.data)) return added;
+        var fresh = payload.data.filter(function (d) { return d.draw_number > lastN; })
+          .sort(function (a, b) { return a.draw_number - b.draw_number; });
+        fresh.forEach(function (d) {
+          var games = {};
+          (d.games || []).forEach(function (g) {
+            games[g.game_code || "?"] = { w: g.winners_count || 0, x: g.numbers || [] };
+          });
+          DATA.push({ n: d.draw_number, d: d.draw_date, g: games });
+        });
+        added += fresh.length;
+        // Si la página entera era nueva, puede haber más atrás.
+        if (fresh.length === 50 && added < MAX_SYNC_PAGES * 50 && page < MAX_SYNC_PAGES) {
+          return fetchPage(page + 1, lastN, added);
+        }
+        return added;
+      });
+  }
+
+  function fetchLatestDraws() {
+    if (typeof fetch !== "function" || !DATA.length) return Promise.resolve();
+    if (typeof location !== "undefined" && location.protocol === "file:") return Promise.resolve();
+    var lastN = DATA[DATA.length - 1].n;
+    return fetchPage(1, lastN, 0)
+      .then(function (added) {
+        if (!added) return;
+        META.total = DATA.length;
+        META.last_draw = DATA[DATA.length - 1].n;
+        META.last_date = DATA[DATA.length - 1].d;
+      })
+      .catch(function () { /* sin red o sin proxy: se usa data/draws.js */ });
+  }
+
+  function boot() {
+    fetchLatestDraws().then(init);
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
+    document.addEventListener("DOMContentLoaded", boot);
   } else {
-    init();
+    boot();
   }
 
 })();

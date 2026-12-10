@@ -110,7 +110,14 @@ Luego abre `_test.html` en un navegador (o usa Edge headless con `--dump-dom`) p
 prueba integral de 20 pasos: vistas, filtros, buscador, tendencias, sugerencia,
 mi combinación y probabilidades.
 
-## Publicar en Cloudflare Pages (con actualización nocturna)
+## Refresco al abrirse
+
+`functions/api/latest.js` (Cloudflare Pages Function) expone `/api/latest`, un proxy de solo
+lectura hacia la API. Al cargar, el sitio pide esa ruta e incorpora los sorteos que falten;
+si no hay red, la Function falla o el archivo está abierto con `file://`, sigue funcionando
+con `data/draws.js`. Así el sitio queda al día aunque el planificador de GitHub se demore.
+
+## Publicar en Cloudflare Pages (con actualización automática)
 
 El sitio es 100 % estático y se puede publicar tal cual; un workflow de GitHub Actions
 refresca los datos cada noche.
